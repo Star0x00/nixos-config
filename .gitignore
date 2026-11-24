@@ -1,0 +1,31 @@
+# ---- direnv / jj: tool state, machine-specific ----
+.direnv/
+.jj/
+.envrc.local
+
+# nix build outputs / flake results (symlinks into /nix/store)
+/result
+/result-*
+
+# ---- never commit key material or secrets ----
+# `certs/root.crt` is a public CA cert and stays tracked; anything else in
+# certs/ (private keys, the Caddy local CA key) must not be committed.
+/certs/*
+!/certs/root.crt
+*.key
+*.pem
+*.p12
+id_rsa*
+id_ed25519*
+id_ecdsa*
+secrets.yaml
+secrets.yml
+
+# ---- editor / OS junk ----
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+*.orig
+*.rej

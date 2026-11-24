@@ -1,0 +1,39 @@
+[[language]]
+name = "nix"
+auto-format = true
+formatter = { command = "nixfmt" }
+language-servers = [ "nixd" ]
+
+[language-server.nixd]
+command = "nixd"
+
+[language-server.nixd.config.nixd.formatting]
+command = ["nixfmt"]
+
+# Packages and lib completion. The flake pins nixpkgs, there is no channel.
+[language-server.nixd.config.nixd.nixpkgs]
+expr = "import (builtins.getFlake \"/home/qwerhyy/nixos-config\").inputs.nixpkgs { }"
+
+# NixOS options (`my.*`, `security.pki.*`, ...) for modules/hosts completion.
+[language-server.nixd.config.nixd.options.nixos]
+expr = "(builtins.getFlake \"/home/qwerhyy/nixos-config\").nixosConfigurations.nixos.options"
+
+# nix-maid submodule options (`file.home`, `packages`, `systemd`, ...) as used
+# in modules/user/maid/*.nix; `options` is exported by flake.nix from the same
+# module eval, so it cannot drift.
+[language-server.nixd.config.nixd.options.maid]
+expr = "(builtins.getFlake \"/home/qwerhyy/nixos-config\").maidOptions"
+
+[[language]]
+name = "json"
+auto-format = true
+formatter = { command = "biome", args = ["format", "--stdin-file-path", "%{buffer_name}"] }
+language-servers = [ "vscode-json-language-server" ]
+
+[[language]]
+name = "json"
+language-servers = [ { name = "vscode-json-language-server", except-features = [ "format" ] }, "biome" ]
+
+[[language]]
+name = "dockerfile"
+auto-format = true
