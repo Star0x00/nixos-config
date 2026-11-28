@@ -16,6 +16,7 @@ let
     coreutils
     gnused
     git
+    keepassxc
   ];
 in
 {
