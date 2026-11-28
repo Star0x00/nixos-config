@@ -16,7 +16,7 @@ window-height = 40
 # build the fallback chain (there is no font-family-fallback key).
 # font-family = Iosevka Star Term
 font-family = Sarasa Fixed SC
-font-size = 14
+font-size = 16
 
 # Appearance
 # NOTE: keep this at 1 (opaque) so Ghostty keeps the GTK window's solid
