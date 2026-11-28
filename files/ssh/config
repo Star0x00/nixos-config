@@ -1,0 +1,6 @@
+# Portable hosts only; keys come from the ssh-agent (ssh-add-pass).
+# Port 22 is blocked on some networks, hence GitHub over 443.
+Host github.com
+  HostName ssh.github.com
+  Port 443
+  User git
