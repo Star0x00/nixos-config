@@ -1,5 +1,5 @@
 # Host: nixos.
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -36,6 +36,10 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+    ];
+    packages = with pkgs; [
+      discord
+      obsidian
     ];
   };
 
