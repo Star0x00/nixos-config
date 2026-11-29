@@ -122,68 +122,19 @@ require('sidekick').setup {
   },
 }
 
+-- stylua: ignore start
 local sidekick = function(fn)
-  return function()
-    fn(require 'sidekick.cli')
-  end
+  return function() fn(require 'sidekick.cli') end
 end
 
-vim.keymap.set(
-  'n',
-  '<Leader>aa',
-  sidekick(function(cli)
-    cli.toggle { name = 'pi' }
-  end),
-  { desc = 'pi toggle' }
-)
-vim.keymap.set(
-  'n',
-  '<Leader>ai',
-  sidekick(function(cli)
-    cli.select()
-  end),
-  { desc = 'AI CLI select' }
-)
-vim.keymap.set(
-  { 'n', 't' },
-  '<Leader>ad',
-  sidekick(function(cli)
-    cli.close()
-  end),
-  { desc = 'AI CLI detach' }
-)
-vim.keymap.set(
-  { 'n', 'x' },
-  '<Leader>at',
-  sidekick(function(cli)
-    cli.send { msg = '{this}' }
-  end),
-  { desc = 'AI send this' }
-)
-vim.keymap.set(
-  'n',
-  '<Leader>af',
-  sidekick(function(cli)
-    cli.send { msg = '{file}' }
-  end),
-  { desc = 'AI send file' }
-)
-vim.keymap.set(
-  'x',
-  '<Leader>av',
-  sidekick(function(cli)
-    cli.send { msg = '{selection}' }
-  end),
-  { desc = 'AI send selection' }
-)
-vim.keymap.set(
-  { 'n', 'x' },
-  '<Leader>ap',
-  sidekick(function(cli)
-    cli.prompt()
-  end),
-  { desc = 'AI prompt library' }
-)
+vim.keymap.set('n', '<Leader>aa', sidekick(function(cli) cli.toggle { name = 'pi' } end), { desc = 'pi toggle' })
+vim.keymap.set('n', '<Leader>ai', sidekick(function(cli) cli.select() end), { desc = 'AI CLI select' })
+vim.keymap.set({ 'n', 't' }, '<Leader>ad', sidekick(function(cli) cli.close() end), { desc = 'AI CLI detach' })
+vim.keymap.set({ 'n', 'x' }, '<Leader>at', sidekick(function(cli) cli.send { msg = '{this}' } end), { desc = 'AI send this' })
+vim.keymap.set('n', '<Leader>af', sidekick(function(cli) cli.send { msg = '{file}' } end), { desc = 'AI send file' })
+vim.keymap.set('x', '<Leader>av', sidekick(function(cli) cli.send { msg = '{selection}' } end), { desc = 'AI send selection' })
+vim.keymap.set({ 'n', 'x' }, '<Leader>ap', sidekick(function(cli) cli.prompt() end), { desc = 'AI prompt library' })
+-- stylua: ignore end
 
 -- mini.clue
 local miniclue = require 'mini.clue'
