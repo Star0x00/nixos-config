@@ -1,0 +1,17 @@
+# direnv
+.direnv/
+
+# nix
+result
+result-*
+
+# zig
+.zig-cache/
+zig-cache/
+zig-out/
+*.o
+
+# editor / os
+*.swp
+*~
+.DS_Store

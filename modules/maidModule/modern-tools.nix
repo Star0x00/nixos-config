@@ -22,6 +22,7 @@
     tree-sitter
     direnv
     nix-direnv
+    nixd
 
     tack
     nh

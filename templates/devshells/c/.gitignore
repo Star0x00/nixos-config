@@ -1,0 +1,31 @@
+# direnv
+.direnv/
+
+# nix
+result
+result-*
+
+# zig build output
+.zig-cache/
+zig-out/
+
+# build output
+/build/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.exe
+a.out
+*.d
+*.gcda
+*.gcno
+*.gcov
+compile_commands.json
+.cache/
+
+# editor / os
+*.swp
+*~
+.DS_Store
