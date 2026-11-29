@@ -118,6 +118,12 @@ require('sidekick').setup {
     win = {
       layout = 'right',
       split = { width = 90 },
+      -- `<C-.>` (the upstream hide key) is not encodable in many terminals, so
+      -- add `<C-]>` (0x1D, always sent; unused by pi's keybindings) as a hide
+      -- key that works in both normal and terminal mode.
+      keys = {
+        hide_ctrl_bracket = { '<C-]>', 'hide', mode = 'nt', desc = 'hide the CLI window' },
+      },
     },
   },
 }
@@ -134,6 +140,11 @@ vim.keymap.set({ 'n', 'x' }, '<Leader>at', sidekick(function(cli) cli.send { msg
 vim.keymap.set('n', '<Leader>af', sidekick(function(cli) cli.send { msg = '{file}' } end), { desc = 'AI send file' })
 vim.keymap.set('x', '<Leader>av', sidekick(function(cli) cli.send { msg = '{selection}' } end), { desc = 'AI send selection' })
 vim.keymap.set({ 'n', 'x' }, '<Leader>ap', sidekick(function(cli) cli.prompt() end), { desc = 'AI prompt library' })
+-- Mirror of the in-pane `<C-]>` hide key (buffer-local, set via `cli.win.keys`
+-- below): from a normal buffer the same key brings the pane back, so `<C-]>`
+-- toggles both ways. Normal mode only, to avoid stealing it from other
+-- terminal buffers.
+vim.keymap.set('n', '<C-]>', sidekick(function(cli) cli.toggle { name = 'pi', focus = true } end), { desc = 'pi show/hide' })
 -- stylua: ignore end
 
 -- mini.clue

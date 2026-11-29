@@ -3,7 +3,11 @@
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/Saghen/blink.cmp",
-      "version": "'v1.10.2'"
+      "version": "'v2'"
+    },
+    "blink.lib": {
+      "rev": "fd9a48ebbe6ec30d5dfcc5b42c243941ccdca1aa",
+      "src": "https://github.com/Saghen/blink.lib"
     },
     "codediff.nvim": {
       "rev": "eee54e78e6f152a6eb03b090e95f7576c96a5ad9",

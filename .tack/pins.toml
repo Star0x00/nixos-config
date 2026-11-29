@@ -28,3 +28,6 @@ url = "github:Mic92/direnv-instant"
 [inputs.rime-wanxiang]
 url = "github:amzxyz/rime-wanxiang/v18.2.1"
 type = "fetch"
+
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"

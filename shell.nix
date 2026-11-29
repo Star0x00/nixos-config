@@ -2,23 +2,43 @@
 let
   pins = import ./.tack { };
   pkgs = import pins.nixpkgs { system = "x86_64-linux"; };
+
+  treefmt-nix = import "${pins.treefmt-nix.outPath}";
+
+  treefmt = treefmt-nix.mkWrapper pkgs {
+    projectRootFile = "default.nix";
+    programs.nixfmt.enable = true;
+    programs.jq.enable = true;
+
+    programs.stylua = {
+      enable = true;
+      settings = {
+        column_width = 160;
+        line_endings = "Unix";
+        indent_type = "Spaces";
+        indent_width = 2;
+        quote_style = "AutoPreferSingle";
+        call_parentheses = "None";
+      };
+    };
+  };
 in
 pkgs.mkShellNoCC {
   name = "nixos-config";
 
-  packages = with pkgs; [
-    tack
-    nh
+  packages = [
     treefmt
-    stylua
-    nixd
-    nixfmt
-    statix
-    deadnix
+    pkgs.tack
+    pkgs.nh
+    pkgs.nixd
+    pkgs.statix
+    pkgs.deadnix
 
-    just
-    jq
-    jujutsu
-    git
+    pkgs.just
+    pkgs.jq
+    pkgs.stylua
+    pkgs.nixfmt
+    pkgs.jujutsu
+    pkgs.git
   ];
 }

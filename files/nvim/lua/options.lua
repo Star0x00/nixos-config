@@ -18,6 +18,10 @@ vim.opt.fillchars:append { eob = ' ' }
 vim.opt.sessionoptions = 'curdir,folds,globals,help,tabpages,terminal,winsize'
 vim.o.cmdheight = 1
 vim.o.winborder = 'none'
+-- Leader is <Space>; the 1000ms default makes every leader press feel stalled
+-- (noticeable in sidekick's CLI terminal, where <Space> is also the leader).
+vim.opt.timeoutlen = 300
+vim.opt.ttimeoutlen = 30
 -- Treesitter highlighting for filetypes with installed parsers.
 -- Parser list is maintained in lua/plugins/core.lua; pcall so missing
 -- parsers/queries (e.g. awk has no highlight queries) don't error.

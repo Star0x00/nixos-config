@@ -36,6 +36,7 @@ in
     packages = with pkgs; [
       discord
       obsidian
+      piliplus
     ];
 
     maid.imports = [

@@ -9,13 +9,13 @@
 -- Create your files separately and then require them like this:
 -- require("myColors")
 
-require("modules.monitors")
-require("modules.autostart")
-require("modules.env")
-require("modules.permissions")
-require("modules.appearance")
-require("modules.input")
-require("modules.keybindings")
-require("modules.window-rules")
+require 'modules.monitors'
+require 'modules.autostart'
+require 'modules.env'
+require 'modules.permissions'
+require 'modules.appearance'
+require 'modules.input'
+require 'modules.keybindings'
+require 'modules.window-rules'
 
 -- Theme colors are set manually to Catppuccin Mocha in modules/appearance.lua.
