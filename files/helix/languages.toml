@@ -16,7 +16,7 @@ expr = "(import /home/qwerhyy/nixos-config/default.nix { }).pkgs"
 
 # NixOS options (`security.pki.*`, ...) for modules/hosts completion.
 [language-server.nixd.config.nixd.options.nixos]
-expr = "(import /home/qwerhyy/nixos-config/default.nix { }).host.options"
+expr = "(import /home/qwerhyy/nixos-config/default.nix { }).hosts.desktop.options"
 
 # nix-maid submodule options (`file.home`, `packages`, `systemd`, ...) as used
 # in modules/maidModule/*.nix.

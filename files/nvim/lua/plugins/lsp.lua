@@ -20,21 +20,21 @@ vim.lsp.enable 'tinymist'
 vim.lsp.enable 'jsonls'
 vim.lsp.enable 'ts_ls'
 
--- nixd: packages from this flake's nixpkgs input (there is no channel), options
--- from the flake outputs — `nixosConfigurations.nixos.options` for the NixOS
--- modules and `maidOptions` for the nix-maid submodules in modules/*/home.nix.
--- Pick a flake expression rather than a channel path so completion can never
--- drift from what nixos-rebuild evaluates.
+-- nixd: packages from the tack pins (there is no channel), options from
+-- default.nix — `hosts.desktop.options` for the NixOS modules and
+-- `maidOptions` for the nix-maid submodules in modules/maidModule/.
+-- Evaluating default.nix rather than a channel keeps completion from drifting
+-- from what `just rebuild` builds.
 -- NOTE: nixd resolves option paths only after a `config.` / `options.` prefix,
 -- so top-level `file.home` / `packages` in nix-maid modules stay uncompleted.
 vim.lsp.config('nixd', {
   settings = {
     nixd = {
       formatting = { command = { 'nixfmt' } },
-      nixpkgs = { expr = 'import (builtins.getFlake "/home/qwerhyy/nixos-config").inputs.nixpkgs { }' },
+      nixpkgs = { expr = '(import /home/qwerhyy/nixos-config/default.nix { }).pkgs' },
       options = {
-        nixos = { expr = '(builtins.getFlake "/home/qwerhyy/nixos-config").nixosConfigurations.nixos.options' },
-        maid = { expr = '(builtins.getFlake "/home/qwerhyy/nixos-config").maidOptions' },
+        nixos = { expr = '(import /home/qwerhyy/nixos-config/default.nix { }).hosts.desktop.options' },
+        maid = { expr = '(import /home/qwerhyy/nixos-config/default.nix { }).maidOptions' },
       },
     },
   },
