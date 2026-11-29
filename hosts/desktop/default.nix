@@ -24,7 +24,7 @@ in
     (nixos + "/desktop-plasma.nix")
   ];
 
-  networking.hostName = "nixos";
+  networking.hostName = "desktop";
 
   users.users.${user} = {
     isNormalUser = true;

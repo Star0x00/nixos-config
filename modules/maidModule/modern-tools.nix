@@ -14,6 +14,7 @@
     delta
     bat
     btop
+    lsof
     microfetch
     just
 
@@ -22,8 +23,8 @@
     direnv
     nix-direnv
 
-    rom
     tack
+    nh
   ];
 
   file.xdg_config = {

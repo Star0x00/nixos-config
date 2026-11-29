@@ -11,19 +11,17 @@ look:
 fmt: snapshot
   @treefmt
 
-rebuild: snapshot
-  #!/usr/bin/env bash
-  set -euo pipefail
-  system="$(nix-build default.nix -A toplevel --no-out-link)"
-  sudo nix-env -p /nix/var/nix/profiles/system --set "$system"
-  sudo "$system/bin/switch-to-configuration" boot
-  sudo "$system/bin/switch-to-configuration" switch
+# `just rebuild` -> hosts/desktop; `just rebuild laptop` -> hosts/laptop.
+# nh picks up rom for the build log automatically when stdout is a tty.
+rebuild host="desktop": snapshot
+  @nh os switch -f default.nix hosts.{{host}}
 
-# Same as `rebuild`, with the log rendered by rom (`nom` replacement).
-rebuild-rom: snapshot
-  #!/usr/bin/env bash
-  set -euo pipefail
-  system="$(nix-build default.nix -A toplevel --no-out-link --log-format internal-json 2> >(rom >&2))"
-  sudo nix-env -p /nix/var/nix/profiles/system --set "$system"
-  sudo "$system/bin/switch-to-configuration" boot
-  sudo "$system/bin/switch-to-configuration" switch
+# Build + make it the boot default, without activating now.
+boot host="desktop": snapshot
+  @nh os boot -f default.nix hosts.{{host}}
+
+# just new foo -> modules/nixosModule/foo.nix
+new name:
+  @sed 's/CHANGEME/{{name}}/g' templates/module-template.nix > modules/nixosModule/{{name}}.nix
+  @jj st --no-pager >/dev/null
+  @echo "created modules/nixosModule/{{name}}.nix: import it from hosts/<host>/default.nix"
