@@ -102,6 +102,89 @@ require('jj').setup {
   },
 }
 
+-- sidekick.nvim — terminal wrapper for AI CLIs (pi, claude, codex, opencode,
+-- gemini, ...). Ships a `pi` adapter in `sk/cli/pi.lua` (`pi`, `--continue`,
+-- `--resume`). Context is sent as `{this}` / `{file}` / `{selection}` /
+-- `{diagnostics}` prompts.
+--
+-- NES (next edit suggestions) is disabled because it needs Copilot's
+-- `copilot-language-server` LSP, which is not installed. Enable `nes` after
+-- adding the server via `vim.lsp.enable 'copilot'`.
+require('sidekick').setup {
+  nes = { enabled = false },
+  cli = {
+    -- also reload buffers when an AI CLI edits them on disk
+    watch = true,
+    win = {
+      layout = 'right',
+      split = { width = 90 },
+    },
+  },
+}
+
+local sidekick = function(fn)
+  return function()
+    fn(require 'sidekick.cli')
+  end
+end
+
+vim.keymap.set(
+  'n',
+  '<Leader>aa',
+  sidekick(function(cli)
+    cli.toggle { name = 'pi' }
+  end),
+  { desc = 'pi toggle' }
+)
+vim.keymap.set(
+  'n',
+  '<Leader>ai',
+  sidekick(function(cli)
+    cli.select()
+  end),
+  { desc = 'AI CLI select' }
+)
+vim.keymap.set(
+  { 'n', 't' },
+  '<Leader>ad',
+  sidekick(function(cli)
+    cli.close()
+  end),
+  { desc = 'AI CLI detach' }
+)
+vim.keymap.set(
+  { 'n', 'x' },
+  '<Leader>at',
+  sidekick(function(cli)
+    cli.send { msg = '{this}' }
+  end),
+  { desc = 'AI send this' }
+)
+vim.keymap.set(
+  'n',
+  '<Leader>af',
+  sidekick(function(cli)
+    cli.send { msg = '{file}' }
+  end),
+  { desc = 'AI send file' }
+)
+vim.keymap.set(
+  'x',
+  '<Leader>av',
+  sidekick(function(cli)
+    cli.send { msg = '{selection}' }
+  end),
+  { desc = 'AI send selection' }
+)
+vim.keymap.set(
+  { 'n', 'x' },
+  '<Leader>ap',
+  sidekick(function(cli)
+    cli.prompt()
+  end),
+  { desc = 'AI prompt library' }
+)
+
 -- mini.clue
 local miniclue = require 'mini.clue'
 miniclue.setup {
@@ -135,6 +218,9 @@ miniclue.setup {
 
     -- `<Leader>j` group: jj commands + Jump2d
     { mode = 'n', keys = '<Leader>j' },
+
+    -- `<Leader>a` group: sidekick AI CLIs
+    { mode = 'n', keys = '<Leader>a' },
   },
 
   clues = {
@@ -153,6 +239,8 @@ miniclue.setup {
     { mode = 'n', keys = '<Leader>v', desc = '+jj' },
     -- <Leader>j group (jj commands + Jump2d)
     { mode = 'n', keys = '<Leader>j', desc = '+jj/jump' },
+    -- <Leader>a group (sidekick AI CLIs)
+    { mode = 'n', keys = '<Leader>a', desc = '+ai' },
   },
 }
 
