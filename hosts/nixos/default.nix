@@ -1,36 +1,32 @@
-# Host: nixos.
-{ pkgs, ... }:
+{ pkgs, user, ... }:
 
+let
+  nixos = ../../modules/nixosModule;
+  maid = ../../modules/maidModule;
+in
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
 
-  my = {
-    boot.enable = true;
-    network = {
-      enable = true;
-      hostName = "nixos";
-    };
-    inputMethod.enable = true;
-    desktop = {
-      enable = true;
-      niri.enable = true;
-      plasma.enable = true;
-    };
-    audio.enable = true;
-    maid.enable = true;
-    shell.enable = true;
-    secrets.enable = true;
-    modern-tools = {
-      enable = true;
-      extra.enable = true;
-    };
-    ai.enable = true;
-  };
+    (nixos + "/nix.nix")
+    (nixos + "/overlays.nix")
+    (nixos + "/pki.nix")
+    (nixos + "/boot.nix")
+    (nixos + "/network.nix")
+    (nixos + "/maid.nix")
+    (nixos + "/audio.nix")
+    (nixos + "/shell.nix")
+    (nixos + "/secrets.nix")
+    (nixos + "/modern-tools.nix")
+    (nixos + "/input-method.nix")
+    (nixos + "/desktop.nix")
+    (nixos + "/desktop-niri.nix")
+    (nixos + "/desktop-plasma.nix")
+  ];
 
-  # The account is host-inherent (name, groups, password), so it lives here and
-  # not in a shared module. `modules/maid` only attaches the nix-maid
-  # environment to it, and other modules reference `my.maid.user`.
-  users.users.qwerhyy = {
+  networking.hostName = "nixos";
+
+  users.users.${user} = {
     isNormalUser = true;
     description = "qwerhyy";
     extraGroups = [
@@ -41,12 +37,20 @@
       discord
       obsidian
     ];
+
+    maid.imports = [
+      (maid + "/shell.nix")
+      (maid + "/secrets.nix")
+      (maid + "/modern-tools.nix")
+      (maid + "/ai.nix")
+      (maid + "/audio.nix")
+      (maid + "/input-method.nix")
+      (maid + "/desktop.nix")
+      (maid + "/desktop-niri.nix")
+      (maid + "/desktop-plasma.nix")
+    ];
   };
 
-  # Timezone + locale are host-inherent, so they live here instead of in a
-  # shared module. `i18n.defaultLocale` is left at its nixpkgs default
-  # (en_US.UTF-8); the LC_* overrides only change date/number formatting while
-  # LC_MESSAGES stays C, i.e. program messages remain English.
   time.timeZone = "Asia/Shanghai";
 
   i18n.extraLocaleSettings = {
@@ -61,5 +65,5 @@
     LC_TIME = "zh_CN.UTF-8";
   };
 
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.05";
 }

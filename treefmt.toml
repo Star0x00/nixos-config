@@ -1,0 +1,13 @@
+tree-root-file = "default.nix"
+
+[formatter.nixfmt]
+command = "nixfmt"
+includes = [ "*.nix" ]
+
+[formatter.stylua]
+command = "stylua"
+includes = [ "*.lua" ]
+
+[formatter.jq]
+command = "jq"
+includes = [ "*.json" ]

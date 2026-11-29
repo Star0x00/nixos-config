@@ -1,0 +1,30 @@
+# tack pins: `tack update`, `tack look`, `tack add <name> <url>`.
+# Every pin's nixpkgs follows ours.
+
+[tack]
+recomposable = true
+
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.nix-maid]
+url = "git+https://codeberg.org/viperML/nix-maid"
+
+[inputs.flyline]
+url = "github:HalFrgrd/flyline/bc658cff3919d6917986253be02ba1588a6843a3"
+
+[inputs.noctalia]
+url = "github:noctalia-dev/noctalia"
+
+[inputs.helium-flake]
+url = "github:oxcl/nix-flake-helium-browser"
+
+[inputs.direnv-instant]
+url = "github:Mic92/direnv-instant"
+
+[inputs.rime-wanxiang]
+url = "github:amzxyz/rime-wanxiang/v18.2.1"
+type = "fetch"
