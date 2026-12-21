@@ -10,20 +10,8 @@ nixpkgs = "nixpkgs"
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 
-[inputs.nix-maid]
-url = "git+https://codeberg.org/viperML/nix-maid"
-
-[inputs.flyline]
-url = "github:HalFrgrd/flyline/bc658cff3919d6917986253be02ba1588a6843a3"
-
-[inputs.noctalia]
-url = "github:noctalia-dev/noctalia"
-
 [inputs.helium-flake]
 url = "github:oxcl/nix-flake-helium-browser"
-
-[inputs.direnv-instant]
-url = "github:Mic92/direnv-instant"
 
 [inputs.rime-wanxiang]
 url = "github:amzxyz/rime-wanxiang/v18.2.1"
@@ -31,3 +19,15 @@ type = "fetch"
 
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"
+
+[inputs.umbriel]
+url = "github:noctalia-dev/umbriel/cachix"
+exclude_follow = ["nixpkgs"]
+
+[inputs.luciole]
+url = "github:noctalia-dev/luciole/cachix"
+exclude_follow = ["nixpkgs"]
+
+[inputs.noctalia]
+url = "github:noctalia-dev/noctalia/cachix"
+exclude_follow = ["nixpkgs"]
