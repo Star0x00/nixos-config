@@ -21,6 +21,12 @@ id_ecdsa*
 secrets.yaml
 secrets.yml
 
+# ---- noctalia / generated dotfile output (must never enter the repo) ----
+dots/config/niri/noctalia.kdl
+dots/config/kitty/themes/
+dots/config/ghostty/*.tmp.*
+dots/**/noctalia.*
+
 # ---- editor / OS junk ----
 .DS_Store
 *.log

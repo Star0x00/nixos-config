@@ -23,7 +23,7 @@ let
     };
   };
 in
-pkgs.mkShellNoCC {
+pkgs.mkShell {
   name = "nixos-config";
 
   packages = [
@@ -35,6 +35,7 @@ pkgs.mkShellNoCC {
     pkgs.deadnix
 
     pkgs.just
+    pkgs.stow
     pkgs.jq
     pkgs.stylua
     pkgs.nixfmt

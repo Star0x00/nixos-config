@@ -6,16 +6,16 @@
 # configure, build, check (`zig build test`) and install (`zig build install
 # --prefix $out`). build.zig has no `test` step yet, so doCheck stays off.
 let
-    pins = import ./.tack { };
-    pkgs = import pins.nixpkgs { };
+  pins = import ./.tack { };
+  pkgs = import pins.nixpkgs { };
 in
 pkgs.stdenv.mkDerivation {
-    pname = "hello";
-    version = "0.1.0";
+  pname = "hello";
+  version = "0.1.0";
 
-    src = pkgs.lib.cleanSource ./.;
+  src = pkgs.lib.cleanSource ./.;
 
-    nativeBuildInputs = [ pkgs.zig.hook ];
+  nativeBuildInputs = [ pkgs.zig.hook ];
 
-    meta.mainProgram = "hello";
+  meta.mainProgram = "hello";
 }

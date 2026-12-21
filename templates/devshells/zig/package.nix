@@ -4,18 +4,18 @@
 # pkgs.zig.hook provides the zig build phases; doCheck = true runs
 # `zig build test` (the `test` step in build.zig).
 let
-    pins = import ./.tack { };
-    pkgs = import pins.nixpkgs { };
+  pins = import ./.tack { };
+  pkgs = import pins.nixpkgs { };
 in
 pkgs.stdenv.mkDerivation {
-    pname = "hello";
-    version = "0.1.0";
+  pname = "hello";
+  version = "0.1.0";
 
-    src = pkgs.lib.cleanSource ./.;
+  src = pkgs.lib.cleanSource ./.;
 
-    nativeBuildInputs = [ pkgs.zig.hook ];
+  nativeBuildInputs = [ pkgs.zig.hook ];
 
-    doCheck = true;
+  doCheck = true;
 
-    meta.mainProgram = "hello";
+  meta.mainProgram = "hello";
 }

@@ -1,27 +1,20 @@
 { pkgs, user, ... }:
 
-let
-  nixos = ../../modules/nixosModule;
-  maid = ../../modules/maidModule;
-in
 {
   imports = [
     ./hardware-configuration.nix
 
-    (nixos + "/nix.nix")
-    (nixos + "/overlays.nix")
-    (nixos + "/pki.nix")
-    (nixos + "/boot.nix")
-    (nixos + "/network.nix")
-    (nixos + "/maid.nix")
-    (nixos + "/audio.nix")
-    (nixos + "/shell.nix")
-    (nixos + "/secrets.nix")
-    (nixos + "/modern-tools.nix")
-    (nixos + "/input-method.nix")
-    (nixos + "/desktop.nix")
-    (nixos + "/desktop-niri.nix")
-    (nixos + "/desktop-plasma.nix")
+    ../../modules/system/base.nix
+    ../../modules/system/substituters.nix
+    ../../modules/system/overlays.nix
+    ../../modules/system/boot.nix
+    ../../modules/system/security.nix
+
+    ../../modules/desktop/desktop.nix
+
+    ../../modules/user/packages.nix
+    ../../modules/user/systemd.nix
+    ../../modules/user/tmpfiles.nix
   ];
 
   networking.hostName = "desktop";
@@ -34,21 +27,7 @@ in
       "wheel"
     ];
     packages = with pkgs; [
-      discord
-      obsidian
       piliplus
-    ];
-
-    maid.imports = [
-      (maid + "/shell.nix")
-      (maid + "/secrets.nix")
-      (maid + "/modern-tools.nix")
-      (maid + "/ai.nix")
-      (maid + "/audio.nix")
-      (maid + "/input-method.nix")
-      (maid + "/desktop.nix")
-      (maid + "/desktop-niri.nix")
-      (maid + "/desktop-plasma.nix")
     ];
   };
 

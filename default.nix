@@ -1,6 +1,6 @@
 # No flake: pins come from .tack (`tack update`), everything else is plain nix.
 #   just rebuild [host]  ->  nh os switch -f default.nix hosts.<host>
-#   nix-shell            ->  shell.nix (devshell)
+#   just dots           ->  stow dots/ into $HOME (works on any distro)
 {
   system ? "x86_64-linux",
 }:
@@ -9,26 +9,22 @@ let
   pins = import ./.tack { };
   lib = pins.nixpkgs.lib;
   pkgs = import pins.nixpkgs { inherit system; };
-  mkHost =
-    (import ./lib {
-      inherit lib;
-      inputs = pins;
-    }).mkHost;
+  user = "qwerhyy";
+
   hosts = {
-    desktop = mkHost {
-      hostDir = ./hosts/desktop;
-      user = "qwerhyy";
+    desktop = lib.nixosSystem {
       inherit system;
+      specialArgs = {
+        inputs = pins;
+        inherit user;
+      };
+      modules = [ ./hosts/desktop ];
     };
   };
-  users = hosts.desktop.options.users.users;
 in
 {
   inherit hosts pkgs;
 
   # nix-build default.nix -A toplevel (fallback without nh)
   inherit (hosts.desktop.config.system.build) toplevel;
-
-  # for nixd (files/helix/languages.toml)
-  maidOptions = (users.type.nestedTypes.elemType.getSubOptions [ ]).maid.type.getSubOptions [ ];
 }

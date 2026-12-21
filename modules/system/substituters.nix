@@ -1,16 +1,8 @@
 { ... }:
 
 {
+  # Binary caches: the mirrors are only for speed, noctalia's avoids building it.
   nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-      "pipe-operators"
-    ];
-
-    # trusted-users can add substituters; wheel is effectively root on the store.
-    trusted-users = [ "@wheel" ];
-
     substituters = [
       "https://mirror.sjtu.edu.cn/nix-channels/store?priority=20"
       "https://mirrors.ustc.edu.cn/nix-channels/store?priority=10"
@@ -23,6 +15,4 @@
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
-
-  nixpkgs.config.allowUnfree = true;
 }
