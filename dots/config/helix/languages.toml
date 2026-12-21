@@ -1,0 +1,34 @@
+[[language]]
+name = "nix"
+auto-format = true
+formatter = { command = "nixfmt" }
+language-servers = [ "nixd" ]
+
+[language-server.nixd]
+command = "nixd"
+
+[language-server.nixd.config.nixd.formatting]
+command = ["nixfmt"]
+
+# Packages and lib completion. The pins carry nixpkgs, there is no channel.
+[language-server.nixd.config.nixd.nixpkgs]
+expr = "(import /home/qwerhyy/nixos-config/default.nix { }).pkgs"
+
+# NixOS options (`security.pki.*`, ...) for modules/hosts completion.
+[language-server.nixd.config.nixd.options.nixos]
+expr = "(import /home/qwerhyy/nixos-config/default.nix { }).hosts.desktop.options"
+
+
+[[language]]
+name = "json"
+auto-format = true
+formatter = { command = "biome", args = ["format", "--stdin-file-path", "%{buffer_name}"] }
+language-servers = [ "vscode-json-language-server" ]
+
+[[language]]
+name = "json"
+language-servers = [ { name = "vscode-json-language-server", except-features = [ "format" ] }, "biome" ]
+
+[[language]]
+name = "dockerfile"
+auto-format = true
