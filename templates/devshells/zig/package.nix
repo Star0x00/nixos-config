@@ -1,19 +1,21 @@
-# build straight from this directory, without entering the devshell:
-#   nix-build package.nix && ./result/bin/hello
+# build straight from this directory:
+#   nix build .# && ./result/bin/hello
 #
-# pkgs.zig.hook provides the zig build phases; doCheck = true runs
+# zig.hook provides the zig build phases; doCheck = true runs
 # `zig build test` (the `test` step in build.zig).
-let
-  pins = import ./.tack { };
-  pkgs = import pins.nixpkgs { };
-in
-pkgs.stdenv.mkDerivation {
+{
+  lib,
+  stdenv,
+  zig,
+}:
+
+stdenv.mkDerivation {
   pname = "hello";
   version = "0.1.0";
 
-  src = pkgs.lib.cleanSource ./.;
+  src = lib.cleanSource ./.;
 
-  nativeBuildInputs = [ pkgs.zig.hook ];
+  nativeBuildInputs = [ zig.hook ];
 
   doCheck = true;
 

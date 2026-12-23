@@ -1,0 +1,59 @@
+# 万象拼音开关默认值（覆盖 wanxiang.schema.yaml 的 switches）
+# reset 的值对应各开关 states/options 中的序号（从 0 开始）。
+# 不需要固定默认值的项可以注释掉，改成由状态面板记忆。
+patch:
+  # 0. ascii_mode — 中英文模式
+  #    0 = 中文, 1 = 英文
+  switches/@0/reset: 0
+
+  # 1. ascii_punct — 标点模式
+  #    0 = 中文标点, 1 = 英文标点
+  switches/@1/reset: 0
+
+  # 2. full_shape — 全角/半角
+  #    0 = 半角, 1 = 全角
+  switches/@2/reset: 0
+
+  # 3. emoji — 候选词追加表情
+  #    0 = 表情关, 1 = 表情开（如输入“苹果”候选带 🍎 🍏）
+  switches/@3/reset: 1
+
+  # 4. english_chinese — 英文候选附中文翻译
+  #    0 = 翻译关, 1 = 英译中
+  switches/@4/reset: 0
+
+  # 5. context_reorder — 上下文调频
+  #    0 = 上下文关, 1 = 上下文开（根据前文自动调整候选顺序）
+  switches/@5/reset: 0
+
+  # 6. 输入码显示方式：[raw_input / tone_display / full_pinyin]
+  #    0 = 原编码, 1 = 有声调, 2 = 无声调全拼
+  switches/@6/reset: 0
+
+  # 7. 简繁转换：[s2s / s2t / s2hk / s2tw]
+  #    0 = 简体, 1 = 通繁, 2 = 港繁, 3 = 臺繁
+  switches/@7/reset: 0
+
+  # 8. abbrev — 简码
+  #    0 = 简码关, 1 = 简码开
+  switches/@8/reset: 1
+
+  # 9. 候选注释：[comment_off / tone_hint / toneless_hint]
+  #    0 = 注释关, 1 = 有声调注释, 2 = 无声调注释
+  switches/@9/reset: 0
+
+  # 10. super_tips — 超级提示（输入时显示〔表情：👋〕等，按逗号上屏）
+  #     0 = 提示关, 1 = 提示开
+  switches/@10/reset: 1
+
+  # 11. charset_filter — 字符集过滤
+  #     0 = 大字集（不过滤）, 1 = 小字集（过滤生僻字）
+  switches/@11/reset: 0
+
+  # 12. char_priority — 候选排序偏好
+  #     0 = 词组先, 1 = 单字先
+  switches/@12/reset: 0
+
+  # 13. english — 英文混输
+  #     0 = 英文关, 1 = 英文开（允许直接输入英文单词）
+  switches/@13/reset: 1

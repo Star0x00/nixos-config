@@ -23,6 +23,11 @@
     nwg-look
     qt6Packages.qt6ct
     bibata-cursors
+    colloid-icon-theme
+    adw-gtk3
+    kdePackages.breeze
+
+    go-musicfox
   ];
 
   fonts.packages = with pkgs; [
@@ -50,5 +55,4 @@
       ];
     };
   };
-
 }

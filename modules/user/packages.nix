@@ -3,6 +3,7 @@
 {
   users.users.${user}.packages = with pkgs; [
     # tools
+    btop
     stow
     nushell
     carapace
@@ -32,8 +33,6 @@
     qq
     obsidian
     vicinae
-    qt6Packages.qt6ct
-    papirus-icon-theme
 
     yazi
     gh
@@ -50,7 +49,6 @@
     nix-direnv
     nixd
 
-    tack
     nh
 
     # secrets

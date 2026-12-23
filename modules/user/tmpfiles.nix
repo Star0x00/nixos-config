@@ -1,10 +1,11 @@
 { pkgs, inputs, ... }:
 
 let
-  # 万象拼音: scheme + dicts + lua from the pinned source tree. Linking only its
-  # own files keeps rime's writable state (build/, *.userdb) in the real dir.
-  wanxiang = inputs.rime-wanxiang;
-  entries = builtins.readDir wanxiang;
+  # 万象拼音: scheme + dicts + lua from the pinned source tree, with OpenCC
+  # dictionaries compiled to .ocd2. Linking only its own files keeps rime's
+  # writable state (build/, *.userdb) in the real dir.
+  wanxiang = pkgs.callPackage ../../packages/rime-wanxiang { inherit (pkgs) rime-wanxiang; };
+  entries = builtins.readDir "${wanxiang}";
   files = builtins.filter (
     name:
     let

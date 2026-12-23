@@ -3,10 +3,10 @@ snapshot:
   @jj st --no-pager >/dev/null
 
 lock *pin:
-  @tack update {{pin}}
+  @nix flake update {{pin}}
 
 look:
-  @tack look -v
+  @nix flake metadata
 
 fmt: snapshot
   @treefmt
@@ -14,11 +14,11 @@ fmt: snapshot
 # `just rebuild` -> hosts/desktop; `just rebuild laptop` -> hosts/laptop.
 # nh picks up rom for the build log automatically when stdout is a tty.
 rebuild host="desktop": snapshot
-  @nh os switch -f default.nix hosts.{{host}}
+  @nh os switch .#{{host}}
 
 # Build + make it the boot default, without activating now.
 boot host="desktop": snapshot
-  @nh os boot -f default.nix hosts.{{host}}
+  @nh os boot .#{{host}}
 
 # ---- dotfiles (GNU stow) ----
 # Home packages mirror $HOME directly, so one target covers them all.
@@ -30,7 +30,8 @@ dots_config_fold := "bat flow fontconfig fx go-musicfox gram helix hypr jj miner
 dots_config_top := "starship mimeapps"
 # Mutable/generated runtime state: keep the directories real in $HOME and
 # only symlink our own files.
-dots_config_nofold := "niri kitty ghostty fcitx5"
+dots_config_nofold := "niri kitty ghostty"
+# dots/local mirrors ~/.local directly (e.g. dots/local/share/... -> ~/.local/share/...).
 
 dots: snapshot
   @stow --dir=dots/home --target="$HOME" {{dots_home_fold}}
@@ -38,6 +39,7 @@ dots: snapshot
   @set -e; for pkg in {{dots_config_fold}}; do mkdir -p "$HOME/.config/$pkg"; stow --dir=dots/config --target="$HOME/.config/$pkg" "$pkg"; done
   @stow --dir=dots/config --target="$HOME/.config" {{dots_config_top}}
   @set -e; for pkg in {{dots_config_nofold}}; do mkdir -p "$HOME/.config/$pkg"; stow --no-folding --dir=dots/config --target="$HOME/.config/$pkg" "$pkg"; done
+  @mkdir -p "$HOME/.local"; stow --no-folding --dir=dots --target="$HOME/.local" local
 
 dots-dry:
   @stow -n -v --dir=dots/home --target="$HOME" {{dots_home_fold}}
@@ -45,6 +47,7 @@ dots-dry:
   @set -e; for pkg in {{dots_config_fold}}; do mkdir -p "$HOME/.config/$pkg"; stow -n -v --dir=dots/config --target="$HOME/.config/$pkg" "$pkg"; done
   @stow -n -v --dir=dots/config --target="$HOME/.config" {{dots_config_top}}
   @set -e; for pkg in {{dots_config_nofold}}; do mkdir -p "$HOME/.config/$pkg"; stow -n -v --no-folding --dir=dots/config --target="$HOME/.config/$pkg" "$pkg"; done
+  @mkdir -p "$HOME/.local"; stow -n -v --no-folding --dir=dots --target="$HOME/.local" local
 
 dots-remove: snapshot
   @stow -D --dir=dots/home --target="$HOME" {{dots_home_fold}}
@@ -52,9 +55,5 @@ dots-remove: snapshot
   @set -e; for pkg in {{dots_config_fold}}; do [ -d "$HOME/.config/$pkg" ] && stow -D --dir=dots/config --target="$HOME/.config/$pkg" "$pkg"; done
   @stow -D --dir=dots/config --target="$HOME/.config" {{dots_config_top}}
   @set -e; for pkg in {{dots_config_nofold}}; do [ -d "$HOME/.config/$pkg" ] && stow -D --no-folding --dir=dots/config --target="$HOME/.config/$pkg" "$pkg"; done
+  @[ -d "$HOME/.local" ] && stow -D --no-folding --dir=dots --target="$HOME/.local" local
 
-# just new foo -> modules/system/foo.nix
-new name:
-  @sed 's/CHANGEME/{{name}}/g' templates/module-template.nix > modules/system/{{name}}.nix
-  @jj st --no-pager >/dev/null
-  @echo "created modules/system/{{name}}.nix: import it from hosts/<host>/default.nix"
