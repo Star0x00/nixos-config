@@ -29,7 +29,12 @@ local pick_extra = function(name, opts)
   end
 end
 
-vim.keymap.set("n", "<Leader>ff", pick_builtin "files", { desc = "Find files" })
+vim.keymap.set("n", "<Leader>ff", function()
+  MiniPick.builtin.cli {
+    command = { "rg", "--files", "--hidden", "--color=never", "--glob", "!**/.git/**" },
+    source = { name = "Files (hidden)" },
+  }
+end, { desc = "Find files (incl. hidden)" })
 vim.keymap.set("n", "<Leader>fgl", pick_builtin "grep_live", { desc = "Grep" })
 vim.keymap.set("n", "<Leader>fbb", pick_builtin "buffers", { desc = "Buffers" })
 vim.keymap.set("n", "<Leader>fbl", pick_extra "buf_lines", { desc = "Buffer lines" })
