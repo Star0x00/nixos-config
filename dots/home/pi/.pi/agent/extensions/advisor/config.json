@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "model": "minimax-cn/MiniMax-M4",
+  "reasoning": "high",
+  "mode": "tool",
+  "reviewEverySteps": 15,
+  "reviewIntervalMs": 240000,
+  "timeoutMs": 300000,
+  "maxReviewsPerTurn": 3
+}
