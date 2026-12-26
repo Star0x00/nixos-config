@@ -20,13 +20,17 @@ rebuild host="desktop": snapshot
 boot host="desktop": snapshot
   @nh os boot .#{{host}}
 
+# Deploy to a remote host that is already running NixOS.
+rebuild-remote host="mercury-lab" target="root@10.10.10.2": snapshot
+  @nh os switch .#{{host}} --target-host {{target}}
+
 # ---- dotfiles (GNU stow) ----
 # Home packages mirror $HOME directly, so one target covers them all.
 dots_home_fold := "bash zsh git npm"
 dots_home_nofold := "ssh pi"
 # Config packages mirror $XDG_CONFIG_HOME/<package>; only standalone files
 # (starship.toml, mimeapps.list) live directly under $XDG_CONFIG_HOME.
-dots_config_fold := "bat flow fontconfig fx gram helix hypr jj mineral mpv nvim stylus umbriel yt-dlp nushell"
+dots_config_fold := "bat flow fontconfig helix hypr jj mpv nvim umbriel yt-dlp nushell"
 dots_config_top := "starship mimeapps"
 # Mutable/generated runtime state: keep the directories real in $HOME and
 # only symlink our own files.

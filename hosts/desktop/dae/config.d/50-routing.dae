@@ -1,0 +1,278 @@
+routing {
+    # ── 1. Local + infrastructure: direct (loop avoidance) ──
+    dip(224.0.0.0/3, 'ff00::/8') -> direct
+    dip(geoip:private) -> direct
+    pname(mihomo) -> must_direct
+    pname(aardvark-dns) -> must_direct
+    pname(systemd-networkd, NetworkManager) -> must_direct
+    pname(conmon, netavark) -> must_direct
+    pname(containerd, dockerd) -> must_direct
+
+    # ── 2. DNS ──
+    pname(dnsmasq) -> must_direct
+    l4proto(udp, tcp) && dport(53) -> direct
+
+    # ── 3. Container networks: direct ──
+    dip(10.88.0.0/16) -> direct
+    dip(10.89.0.0/24) -> direct
+
+    # ── 4. Chinese services: direct ──
+    # Steam, split by host:
+    #   storefront/community pages -> small
+    #   workshop / UGC payloads    -> big
+    #   everything else            -> direct, via geosite:steam below (game
+    #   downloads on steamcontent.com, steampipe*, steamcdn-*, the @cn mirrors,
+    #   store images on steamstatic.com). direct, not must_direct, so the DNS
+    #   hijack picks the nearest content mirror.
+    # Large workshop items are published through SteamPipe, i.e. steamcontent.com,
+    # the same hosts that serve games; those bytes stay direct because the host
+    # cannot be told apart. Only the UGC/CDN-served items reach proxy_big.
+    domain(suffix: steampowered.com,
+           suffix: steamcommunity.com,
+           suffix: steam-chat.com,
+           suffix: steam-api.com,
+           suffix: steamgames.com,
+           suffix: steamserver.net,
+           suffix: valve.net,
+           suffix: valvesoftware.com,
+           suffix: steamos.cloud,
+           suffix: steam.tv) -> proxy_small
+    domain(suffix: steamusercontent.com,
+           suffix: steamusercontent-a.akamaihd.net,
+           suffix: steamuserimages-a.akamaihd.net) -> proxy_big
+
+    # must_direct: no DNS hijack, avoids loops for these CDNs.
+    domain(keyword: hdslb, suffix: hdslb.com, geosite:cn, geosite:kurogames,
+           geosite:bilibili, geosite:bilibili2, geosite:bilibili-cdn,
+           geosite:bilibili-game) -> must_direct
+    domain(suffix: minimax.cn, suffix: mmstat.com, suffix: qianwenai.com, suffix: hypergryph.com,
+           geosite:netease, geosite:steam, geosite:aliyun, geosite:alibaba,
+           geosite:aligames, geosite:alibabacloud, geosite:tencent,
+           geosite:tencent-dev, geosite:tencent-tme, geosite:tencent-games,
+           geosite:volcengine, geosite:category-education-cn,
+           geosite:category-media-cn, geosite:category-games-cn,
+           geosite:category-entertainment-cn, geosite:category-bank-cn,
+           geosite:category-netdisk-cn, geosite:category-social-media-cn,
+           geosite:category-scholar-cn, geosite:category-dev-cn,
+           geosite:category-ai-cn, geosite:category-ntp-cn) -> direct
+
+    # ── 5. Block (before the proxies) ──
+    domain(geosite:category-porn) -> block
+
+    # ── 6. Bulk downloads + streaming → proxy_big ──
+    # Only payload hosts: matching web frontends stay on proxy_small. dae matches
+    # domains, not paths, so a host serving both cannot be split (e.g. quay.io
+    # web stays small, only cdn*.quay.io goes big).
+
+    # Container registry blobs. Only the host that serves release and LFS
+    # bytes belongs here: raw, avatars, camo, gist, user-images and viewscreen
+    # live under githubusercontent.com too, and they are all small.
+    domain(suffix: registry-1.docker.io,
+           suffix: production.cloudflare.docker.com,
+           suffix: docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com,
+           suffix: ghcr.io,
+           suffix: objects.githubusercontent.com,
+           suffix: media.githubusercontent.com,
+           suffix: avatars.githubusercontent.com,
+           suffix: release-assets.githubusercontent.com,
+           suffix: pkg-containers.githubusercontent.com,
+           regex: '^cdn[0-9]*\.quay\.io$',
+           suffix: quayio-production-s3.s3.amazonaws.com) -> proxy_big
+
+    # Registry payloads on additional hosts. Registries that 307 the blob to
+    # S3/CloudFront (public.ecr.aws, registry.k8s.io, gcr.io) are pointless
+    # here: only the manifest would match, the bytes go to the CDN host.
+    domain(suffix: download.docker.com,
+           suffix: cloudfront.docker.com,
+           suffix: mcr.microsoft.com,
+           suffix: registry.gitlab.com,
+           suffix: nvcr.io) -> proxy_big
+
+    # GitHub release / archive / raw (github.com web stays small)
+    domain(suffix: codeload.github.com,
+           suffix: github-cloud.s3.amazonaws.com,
+           suffix: github-production-release-asset-2e65be.s3.amazonaws.com,
+           suffix: github-production-repository-file-5c1aeb.s3.amazonaws.com,
+           suffix: github-production-user-asset-6210df.s3.amazonaws.com) -> proxy_big
+
+    # Language package registries. Both halves are listed where they differ:
+    # the index/API host and the storage host, since pip and cargo split the
+    # two and a miss on either one falls back to direct.
+    domain(suffix: registry.npmjs.org,
+           suffix: pypi.org,
+           suffix: pypi.python.org,
+           suffix: files.pythonhosted.org,
+           suffix: crates.io,
+           suffix: index.crates.io,
+           suffix: static.crates.io,
+           suffix: proxy.golang.org,
+           suffix: repo1.maven.org,
+           suffix: repo.maven.apache.org,
+           suffix: services.gradle.org,
+           suffix: downloads.gradle.org,
+           suffix: plugins.gradle.org,
+           suffix: static.rust-lang.org) -> proxy_big
+
+    # OS package mirrors. Only the hosts that carry bytes are listed. Two kinds
+    # of Fedora host are deliberately absent: mirrors and download.fedoraproject
+    # only hand out a metalink or a redirect (a few KB), and the mirror they point
+    # at is an arbitrary domain that cannot be listed. The Chinese mirrors
+    # (mirrors.aliyun.com, tuna, ustc, ...) are caught by geosite:cn in rule 4 and
+    # stay direct, which is both faster and free.
+    domain(suffix: deb.debian.org,
+           suffix: security.debian.org,
+           suffix: snapshot.debian.org,
+           suffix: cdimage.debian.org,
+           suffix: archive.ubuntu.com,
+           suffix: security.ubuntu.com,
+           suffix: ports.ubuntu.com,
+           suffix: snapshot.ubuntu.com,
+           suffix: esm.ubuntu.com,
+           suffix: releases.ubuntu.com,
+           suffix: cdimage.ubuntu.com,
+           suffix: cloud-images.ubuntu.com,
+           suffix: ppa.launchpadcontent.net,
+           suffix: dl.fedoraproject.org,
+           suffix: registry.fedoraproject.org,
+           suffix: kojipkgs.fedoraproject.org,
+           suffix: copr.fedorainfracloud.org,
+           suffix: copr-be.cloud.fedoraproject.org,
+           suffix: mirror.stream.centos.org,
+           suffix: vault.centos.org,
+           suffix: dl.rockylinux.org,
+           suffix: mirrors.rockylinux.org,
+           suffix: repo.almalinux.org,
+           suffix: mirrors.almalinux.org,
+           suffix: cdn.redhat.com,
+           suffix: cdn-ubi.redhat.com,
+           suffix: registry.access.redhat.com,
+           suffix: geo.mirror.pkgbuild.com,
+           suffix: mirror.pkgbuild.com,
+           suffix: archive.archlinux.org,
+           suffix: cdn.alpinelinux.org,
+           suffix: dl-cdn.alpinelinux.org,
+           regex: '^dl-[0-9]+\.alpinelinux\.org$',
+           suffix: download.opensuse.org,
+           suffix: downloadcontent.opensuse.org,
+           suffix: cdn.opensuse.org,
+           suffix: registry.opensuse.org,
+           suffix: distfiles.gentoo.org,
+           suffix: cache.nixos.org,
+           suffix: cachix.org,
+           suffix: releases.nixos.org,
+           suffix: channels.nixos.org,
+           suffix: repo-default.voidlinux.org,
+           regex: '^repo-[a-z]{2}\.voidlinux\.org$',
+           suffix: mirrors.slackware.com,
+           suffix: cdn.getsol.us) -> proxy_big
+
+    # CachyOS repositories. Only the first-party mirror hosts are listed: the
+    # rest of cachyos-mirrorlist points at third-party domains that change
+    # without notice (like Fedora's mirrors), and the Chinese ones
+    # (mirror.nju.edu.cn, mirrors.ustc.edu.cn) are reached direct through
+    # dip(geoip:cn) below. archlinux.cachyos.org serves the Arch repos, the
+    # others the cachyos/cachyos-v3/cachyos-v4 repos.
+    domain(suffix: cdn77.cachyos.org,
+           suffix: cdn.cachyos.org,
+           suffix: mirror.cachyos.org,
+           suffix: us.cachyos.org,
+           suffix: at.cachyos.org,
+           suffix: archlinux.cachyos.org) -> proxy_big
+
+    # Third-party repositories and vendor installers: same profile as the OS
+    # mirrors, large payloads and almost no browsing. A few of these also serve
+    # a web frontend (plugins.jetbrains.com, dl.google.com); the downloads there
+    # dominate, so they are treated as bulk.
+    domain(suffix: packages.microsoft.com,
+           suffix: download.visualstudio.microsoft.com,
+           suffix: update.code.visualstudio.com,
+           suffix: vscode.download.prss.microsoft.com,
+           suffix: builds.dotnet.microsoft.com,
+           suffix: dotnetcli.azureedge.net,
+           suffix: dl.earendil.com,
+           suffix: dl2.discordapp.net,
+           suffix: dl.discordapp.net) -> proxy_big
+
+    # Editors, SDKs and command-line toolchains
+    domain(suffix: download.jetbrains.com,
+           suffix: download-cdn.jetbrains.com,
+           suffix: plugins.jetbrains.com,
+           suffix: dl.google.com,
+           suffix: packages.cloud.google.com,
+           suffix: dl.k8s.io,
+           suffix: pkgs.k8s.io,
+           suffix: apt.kubernetes.io,
+           suffix: cli.github.com,
+           suffix: apt.postgresql.org,
+           suffix: apt.llvm.org,
+           suffix: releases.hashicorp.com,
+           suffix: apt.releases.hashicorp.com,
+           suffix: download.oracle.com,
+           suffix: download.java.net,
+           suffix: cdn.azul.com) -> proxy_big
+
+    # GPU drivers and kernel-adjacent payloads
+    domain(suffix: download.nvidia.com,
+           suffix: repo.radeon.com) -> proxy_big
+
+    # Chrome / Chromium component updates (redirector.gvt1.com serves the CRXs)
+    domain(suffix: gvt1.com, suffix: update.googleapis.com) -> proxy_big
+
+    # Windows Update / Microsoft Store content. Delivery Optimization must be
+    # set to LAN-only (DODownloadMode=1) on the clients: its internet P2P pulls
+    # from arbitrary IPs, which no domain rule can catch.
+    domain(suffix: windowsupdate.com,
+           suffix: delivery.mp.microsoft.com,
+           suffix: do.dsp.mp.microsoft.com,
+           suffix: update.microsoft.com) -> proxy_big
+
+    # Flatpak / Flathub payloads. dl.flathub.org (Fastly) is the OSTree repo and
+    # object store; its summary/appstream files are small but share the host.
+    # The flathub.org and api.flathub.org frontends stay on proxy_small.
+    domain(suffix: dl.flathub.org) -> proxy_big
+
+    # Model / dataset payloads (Conda, Hugging Face CDN)
+    domain(suffix: conda.anaconda.org,
+           suffix: repo.anaconda.com,
+           suffix: hf.co,
+           regex: '^cdn-lfs(-[a-z0-9-]+)?\.huggingface\.co$') -> proxy_big
+
+    # Runtime, toolchain and firmware payloads
+    domain(suffix: nodejs.org,
+           suffix: download.pytorch.org,
+           suffix: cdn.kernel.org,
+           suffix: cdn.fwupd.org) -> proxy_big
+
+    # Video
+    domain(geosite:youtube, geosite:category-media, geosite:wallhaven) -> proxy_big
+
+    # ── 7. Other proxied traffic → proxy_small ──
+    # Emacs archives: small tarballs, and the only source package.el has, so
+    # they belong on the pipe chosen for reliability rather than throughput.
+    # straight.el and quelpa fetch with git instead, so those recipes are
+    # covered by the github.com (small) and codeload.github.com (big) rules.
+    domain(suffix: elpa.gnu.org,
+           suffix: elpa.nongnu.org,
+           suffix: melpa.org,
+           suffix: marmalade-repo.org) -> proxy_small
+
+    domain(geosite:category-ai-!cn, geosite:category-ai-chat-!cn,
+           geosite:category-social-media-!cn,
+           geosite:category-communication,
+           geosite:category-dev, geosite:category-games-!cn,
+           geosite:category-cryptocurrency, geosite:category-entertainment,
+           geosite:category-anticensorship, geosite:category-scholar-!cn,
+           geosite:category-browser-!cn, geosite:category-remote-control,
+           geosite:category-proxy-tunnels, geosite:category-pt) -> proxy_small
+
+    # ── 8. Direct by IP ──
+    dip(geoip:cn) -> direct
+
+    # ── 9. QUIC, blocked ──
+    l4proto(udp) && dport(443) -> block
+
+    # ── 10. UDP stays direct (SOCKS5 carries no UDP) ──
+    l4proto(udp) -> direct
+
+    fallback: proxy_small
+}
