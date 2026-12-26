@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Typora Beta
+Comment=A minimal Markdown editor and reader
+Exec=typora-beta %U
+Icon=typora-beta
+Terminal=false
+Type=Application
+Categories=Office;TextEditor;
+MimeType=text/markdown;text/x-markdown;
+StartupNotify=true
