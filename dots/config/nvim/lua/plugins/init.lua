@@ -23,6 +23,7 @@ vim.pack.add {
   'https://github.com/NicolasGB/jj.nvim',
   'https://github.com/nvim-lualine/lualine.nvim',
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
+  'https://github.com/OXY2DEV/markview.nvim',
 }
 
 -- Phase 0: Themes — must be loaded before UI renders
@@ -48,6 +49,9 @@ safely('later', function()
 end)
 safely('later', function()
   require 'plugins.tools'
+end)
+safely('later', function()
+  require 'plugins.markdown'
 end)
 
 -- Phase 3: Completion — on first file open

@@ -15,6 +15,14 @@
       ],
       "exposure": "codemode",
       "description": "Run nushell: structured pipelines over files and commands, plus command help."
+    },
+    "nixos": {
+      "command": "nix",
+      "args": [
+        "run",
+        "github:utensils/mcp-nixos",
+        "--"
+      ]
     }
   }
 }

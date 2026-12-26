@@ -34,7 +34,9 @@ require('jj').setup {
 }
 
 -- mini.pick + mini.extra — pickers; also handles vim.ui.select
--- (jj.nvim fallback, code actions)
+-- (jj.nvim fallback, code actions).
+-- Point rg at repo config so file/grep pickers include hidden paths.
+vim.env.RIPGREP_CONFIG_PATH = vim.fn.stdpath 'config' .. '/ripgrep.conf'
 require('mini.pick').setup()
 require('mini.extra').setup()
 

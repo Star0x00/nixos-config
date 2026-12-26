@@ -7,10 +7,10 @@ vim.keymap.set("i", "<C-j>", "<Down>", { noremap = true, silent = true, desc = "
 vim.keymap.set("i", "<C-k>", "<Up>", { noremap = true, silent = true, desc = "Move Up" })
 vim.keymap.set("i", "<C-l>", "<Right>", { noremap = true, silent = true, desc = "Move Right" })
 vim.keymap.set("n", "<C-z>", "u", { noremap = true, silent = true, desc = "Undo" })
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window left" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window down" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Window up" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+-- vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window left" })
+-- vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window down" })
+-- vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Window up" })
+-- vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Window right" })
 
 vim.keymap.set("n", "]t", "<Cmd>tabnext<CR>", { desc = "Next tab" })
 vim.keymap.set("n", "[t", "<Cmd>tabprev<CR>", { desc = "Prev tab" })
@@ -29,12 +29,7 @@ local pick_extra = function(name, opts)
   end
 end
 
-vim.keymap.set("n", "<Leader>ff", function()
-  MiniPick.builtin.cli {
-    command = { "rg", "--files", "--hidden", "--color=never", "--glob", "!**/.git/**" },
-    source = { name = "Files (hidden)" },
-  }
-end, { desc = "Find files (incl. hidden)" })
+vim.keymap.set("n", "<Leader>ff", pick_builtin "files", { desc = "Find files" })
 vim.keymap.set("n", "<Leader>fgl", pick_builtin "grep_live", { desc = "Grep" })
 vim.keymap.set("n", "<Leader>fbb", pick_builtin "buffers", { desc = "Buffers" })
 vim.keymap.set("n", "<Leader>fbl", pick_extra "buf_lines", { desc = "Buffer lines" })
@@ -82,6 +77,9 @@ vim.keymap.set("n", "<Leader>jj", function() MiniJump2d.start(MiniJump2d.builtin
 vim.keymap.set("n", "<Leader>jw", function() MiniJump2d.start(MiniJump2d.builtin_opts.word_start) end, { desc = "Jump2d word" })
 vim.keymap.set("n", "<Leader>jl", function() MiniJump2d.start(MiniJump2d.builtin_opts.line_start) end, { desc = "Jump2d line" })
 vim.keymap.set("n", "<Leader>js", function() MiniJump2d.start(MiniJump2d.builtin_opts.query) end, { desc = "Jump2d search" })
+
+vim.keymap.set("n", "<Leader>mp", "<Cmd>Markview toggle<CR>", { desc = "Markdown preview toggle" })
+vim.keymap.set("n", "<Leader>ms", "<Cmd>Markview splitToggle<CR>", { desc = "Markdown split preview" })
 
 vim.keymap.set("n", "<Leader>fe", function() require("mini.files").open() end, { desc = "Explorer (mini.files)" })
 vim.keymap.set("n", "<Leader>fH", function() require("mini.files").open(vim.fn.expand "~") end, { desc = "Explorer (mini.files) home" })

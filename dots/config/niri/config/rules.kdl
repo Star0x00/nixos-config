@@ -8,7 +8,7 @@ workspace "Game"
 // Global Aesthetics (Apply to ALL windows)
 // -----------------------------------------------------------------------------
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 5
     clip-to-geometry true
     open-floating false
     // background-effect {
