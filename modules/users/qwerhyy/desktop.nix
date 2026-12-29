@@ -69,8 +69,6 @@ in
     ];
 
     packages = with pkgs; [
-      piliplus
-
       # tools
       btop
       stow
@@ -105,6 +103,7 @@ in
       typora-beta
       vicinae
       gram
+      throne
 
       yazi
       gh

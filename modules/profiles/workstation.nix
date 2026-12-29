@@ -9,7 +9,7 @@
     ../features/security.nix
 
     ../../secrets/desktop.nix
-    ../features/mihomo.nix
+    # ../features/mihomo.nix
     ../features/desktop.nix
     ../users/qwerhyy/desktop.nix
   ];

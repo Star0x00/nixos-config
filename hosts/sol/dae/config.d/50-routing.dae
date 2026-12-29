@@ -256,7 +256,7 @@ routing {
     domain(suffix: elpa.gnu.org,
            suffix: elpa.nongnu.org,
            suffix: melpa.org,
-           suffix: marmalade-repo.org) -> proxy_small
+           suffix: marmalade-repo.org) -> proxy_big
 
     domain(geosite:category-ai-!cn, geosite:category-ai-chat-!cn,
            geosite:category-social-media-!cn,
@@ -265,7 +265,7 @@ routing {
            geosite:category-cryptocurrency, geosite:category-entertainment,
            geosite:category-anticensorship, geosite:category-scholar-!cn,
            geosite:category-browser-!cn, geosite:category-remote-control,
-           geosite:category-proxy-tunnels, geosite:category-pt) -> proxy_small
+           geosite:category-proxy-tunnels, geosite:category-pt) -> proxy_big
 
     # ── 8. Direct by IP ──
     dip(geoip:cn) -> direct
@@ -276,5 +276,5 @@ routing {
     # ── 10. UDP stays direct (SOCKS5 carries no UDP) ──
     l4proto(udp) -> direct
 
-    fallback: proxy_small
+    fallback: proxy_big
 }
