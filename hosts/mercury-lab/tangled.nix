@@ -57,6 +57,16 @@ in
       maxBytes = 20 * 1024 * 1024 * 1024;
     };
     pipelines.workflowTimeout = "15m";
+    pipelines.nixCache = {
+      readUrls = [
+        "https://mirror.sjtu.edu.cn/nix-channels/store"
+        "https://mirrors.ustc.edu.cn/nix-channels/store"
+        "https://cache.nixos.org"
+      ];
+      trustedPublicKeys = [
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      ];
+    };
     pipelines.microvm = {
       imageDir = "/data/tangled/spindle/images";
       overlayDir = "/data/tangled/spindle/overlays";
