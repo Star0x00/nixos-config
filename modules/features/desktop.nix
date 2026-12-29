@@ -21,6 +21,7 @@
 
   environment.systemPackages = with pkgs; [
     nwg-look
+    xwayland-satellite
     qt6Packages.qt6ct
     bibata-cursors
     colloid-icon-theme
