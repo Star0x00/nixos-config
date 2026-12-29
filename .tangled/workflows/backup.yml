@@ -13,8 +13,9 @@ steps:
   - name: mirror to GitHub
     command: |
       set -eu
-      : "${GITHUB_TOKEN:?GITHUB_TOKEN secret is not set}"
+      token="${GITHUB_TOKEN:-${github:-}}"
+      : "${token:?github secret is not set}"
       git clone --mirror https://knot.qwerhyy.cyou/did:plc:wezrfwjcixrxznyyao4zassy /tmp/mirror.git
       git -C /tmp/mirror.git push --force --prune \
-        "https://x-access-token:${GITHUB_TOKEN}@github.com/Star0x00/nixos-config.git" \
+        "https://x-access-token:${token}@github.com/Star0x00/nixos-config.git" \
         '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
