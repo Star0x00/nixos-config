@@ -20,6 +20,8 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+
+    tangled.url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
   };
 
   outputs = flakeInputs: import ./outputs.nix flakeInputs;

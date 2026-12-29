@@ -13,6 +13,7 @@ in
     inputs.disko.nixosModules.disko
     ./hardware-configuration.nix
     ./disko.nix
+    ./tangled.nix
     ../../modules/profiles/lab-server.nix
   ];
 
