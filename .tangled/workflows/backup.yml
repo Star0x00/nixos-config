@@ -6,6 +6,9 @@ when:
 engine: microvm
 image: nixos
 
+clone:
+  depth: full
+
 dependencies:
   - git
 
@@ -15,7 +18,6 @@ steps:
       set -eu
       token="${GITHUB_TOKEN:-${github:-}}"
       : "${token:?github secret is not set}"
-      git clone --mirror https://knot.qwerhyy.cyou/did:plc:wezrfwjcixrxznyyao4zassy /tmp/mirror.git
-      git -C /tmp/mirror.git push --force --prune \
+      git push --force \
         "https://x-access-token:${token}@github.com/Star0x00/nixos-config.git" \
-        '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+        HEAD:refs/heads/main
