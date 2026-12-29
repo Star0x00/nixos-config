@@ -56,6 +56,7 @@ in
       diskDir = "/data/tangled/spindle/cache";
       maxBytes = 20 * 1024 * 1024 * 1024;
     };
+    pipelines.workflowTimeout = "15m";
     pipelines.microvm = {
       imageDir = "/data/tangled/spindle/images";
       overlayDir = "/data/tangled/spindle/overlays";
