@@ -35,6 +35,17 @@ in
         owner = username;
         mode = "0400";
       };
+
+      # SSH private keys; pass entries ssh/id_* are backups.
+      ssh_ed25519_key = {
+        owner = username;
+        mode = "0400";
+      };
+
+      ssh_mldsa44_ed25519_key = {
+        owner = username;
+        mode = "0400";
+      };
     };
 
     templates = {

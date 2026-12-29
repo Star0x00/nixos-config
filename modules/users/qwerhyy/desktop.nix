@@ -5,7 +5,7 @@
 }:
 
 let
-  # Tools used by the ssh-add-pass and github-token units.
+  # Tools used by the ssh-add-keys and github-token units.
   secretTools = with pkgs; [
     pass
     gnupg
@@ -139,8 +139,8 @@ in
   systemd.user.services = {
     # ---- secrets units ----
     # SSH_AUTH_SOCK is exported by the base shell snippet (dots/home/bash).
-    ssh-add-pass = {
-      description = "Load SSH keys from pass into the ssh-agent";
+    ssh-add-keys = {
+      description = "Load SSH keys from sops secrets into the ssh-agent";
       requires = [ "ssh-agent.service" ];
       after = [ "ssh-agent.service" ];
       wantedBy = [ "default.target" ];
@@ -148,12 +148,28 @@ in
       environment.SSH_AUTH_SOCK = "%t/ssh-agent";
       serviceConfig.Type = "oneshot";
       script = ''
-        if ! key=$(pass show ssh/id_ed25519 2>/dev/null); then
-          echo "ssh-add-pass: cannot decrypt 'pass show ssh/id_ed25519' (gpg-agent locked?)" >&2
-          exit 0
-        fi
-        [ -n "$key" ] || exit 0
-        printf '%s\n' "$key" | ssh-add - || echo "ssh-add-pass: ssh-add failed" >&2
+        secrets="ssh_ed25519_key ssh_mldsa44_ed25519_key"
+        # sops-install-secrets can still be swapping /run/secrets during a switch.
+        for _ in $(seq 1 50); do
+          ready=1
+          for secret in $secrets; do
+            [ -r "/run/secrets/$secret" ] || ready=0
+          done
+          [ "$ready" = 1 ] && break
+          sleep 0.2
+        done
+
+        rc=0
+        for secret in $secrets; do
+          keyfile="/run/secrets/$secret"
+          if [ -r "$keyfile" ]; then
+            ssh-add "$keyfile" || { echo "ssh-add-keys: ssh-add $secret failed" >&2; rc=1; }
+          else
+            echo "ssh-add-keys: cannot read $keyfile" >&2
+            rc=1
+          fi
+        done
+        exit $rc
       '';
     };
 
