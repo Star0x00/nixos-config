@@ -1,0 +1,14 @@
+when:
+  - event: ["push", "pull_request"]
+    branch: main
+  - event: manual
+
+engine: microvm
+image: nixos
+
+dependencies:
+  - git
+
+steps:
+  - name: check formatting
+    command: nix fmt -- --ci
