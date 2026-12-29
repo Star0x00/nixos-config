@@ -11,4 +11,12 @@ dependencies:
 
 steps:
   - name: check formatting
-    command: nix fmt -- --ci
+    command: |
+      set -eu
+      # Nix's libgit2 in the CI image can't open SHA-256 Git repositories.
+      tmp=$(mktemp -d)
+      trap 'rm -rf "$tmp"' EXIT
+      cp -a . "$tmp/repo"
+      rm -rf "$tmp/repo/.git"
+      cd "$tmp/repo"
+      nix fmt -- --ci
