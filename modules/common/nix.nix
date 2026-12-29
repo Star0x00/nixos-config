@@ -1,6 +1,9 @@
 { pkgs, ... }:
 
 {
+  # Nix < 2.37 cannot open SHA-256 Git repositories (NixOS/nix#16997).
+  nix.package = pkgs.nixVersions.git;
+
   nix.settings = {
     experimental-features = [
       "nix-command"
