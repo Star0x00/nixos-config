@@ -17,7 +17,7 @@ in
     ../../modules/profiles/workstation.nix
   ];
 
-  networking.hostName = "desktop";
+  networking.hostName = "sol";
 
   # NetworkManager keeps the upstream link; networkd owns the USB NIC and hands
   # addresses to the host behind it. NAT shares the upstream connection.

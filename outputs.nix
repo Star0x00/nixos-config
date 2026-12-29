@@ -32,8 +32,8 @@ let
 in
 {
   nixosConfigurations = {
-    desktop = mkHost {
-      host = "desktop";
+    sol = mkHost {
+      host = "sol";
       system = "x86_64-linux";
     };
     mercury-lab = mkHost {

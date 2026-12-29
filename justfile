@@ -11,13 +11,13 @@ look:
 fmt: snapshot
   @treefmt
 
-# `just rebuild` -> hosts/desktop; `just rebuild laptop` -> hosts/laptop.
+# `just rebuild` -> hosts/sol; `just rebuild mercury-lab` -> that host.
 # nh picks up rom for the build log automatically when stdout is a tty.
-rebuild host="desktop": snapshot
+rebuild host="sol": snapshot
   @nh os switch .#{{host}}
 
 # Build + make it the boot default, without activating now.
-boot host="desktop": snapshot
+boot host="sol": snapshot
   @nh os boot .#{{host}}
 
 # Deploy to a remote host that is already running NixOS.
