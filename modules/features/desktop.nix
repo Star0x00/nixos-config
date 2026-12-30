@@ -19,6 +19,7 @@
     gvfs.enable = true;
   };
 
+  hardware.bluetooth.enable = true;
   environment.systemPackages = with pkgs; [
     nwg-look
     xwayland-satellite
