@@ -10,9 +10,13 @@
     ];
 
     trusted-public-keys = [ ];
-    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-substituters = [
+      "https://noctalia.cachix.org"
+      "https://star0x00.cachix.org"
+    ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "star0x00.cachix.org-1:DQYOR70Ic4Jr6IXu7Aiyqhy1WziqvwTMnq81/ltHZpg="
     ];
   };
 }

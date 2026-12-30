@@ -17,9 +17,14 @@ window-height = 40
 # NOTE: ghostty's font-family does NOT split on comma — repeat the key to
 # build the fallback chain (there is no font-family-fallback key).
 # font-family = Iosevka Star Term
-font-family = Maple Mono NF CN
-font-style = Medium
-font-size = 16
+# font-family = Maple Mono NF CN
+font-family = Iosevka Star Mono
+font-family = vivo Sans
+font-style = Semibold
+font-style-bold = Extrabold
+font-style-italic = Semibold Italic
+font-style-bold-italic = Extrabold Italic
+font-size = 18
 
 # Appearance
 # NOTE: keep this at 1 (opaque) so Ghostty keeps the GTK window's solid
@@ -48,7 +53,6 @@ gtk-custom-css = ~/.config/ghostty/gtk.css
 # Behavior
 cursor-click-to-move = false
 quit-after-last-window-closed = true
-quit-after-last-window-closed-delay = 5m
 confirm-close-surface = false
 copy-on-select = clipboard
 

@@ -33,8 +33,10 @@
 
   fonts.packages = with pkgs; [
     vivo-sans
+    iosevka-star
     maple-mono.NF-CN
-    sarasa-gothic
+    lxgw-wenkai-screen
+    lxgw-wenkai
     nerd-fonts.symbols-only
     noto-fonts-color-emoji
   ];

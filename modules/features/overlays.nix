@@ -10,6 +10,7 @@
       flyline = inputs.flyline.packages.${prev.stdenv.hostPlatform.system}.default;
       helium = inputs.helium-flake.packages.${prev.stdenv.hostPlatform.system}.default;
       noctalia = inputs.noctalia.packages.${prev.stdenv.hostPlatform.system}.default;
+      iosevka-star = inputs.iosevka-star.packages.${prev.stdenv.hostPlatform.system}.iosevka-star-mono;
       vivo-sans = prev.callPackage ../../packages/vivo-sans/package.nix { };
       typora-beta = prev.callPackage ../../packages/typora-beta/package.nix { };
 
