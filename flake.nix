@@ -22,6 +22,8 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
     tangled.url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
+
+    iosevka-star.url = "github:Star0x00/IosevkaStar";
   };
 
   outputs = flakeInputs: import ./outputs.nix flakeInputs;
