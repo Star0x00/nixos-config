@@ -2,11 +2,15 @@
 snapshot:
   @jj st --no-pager >/dev/null
 
+# Nix reads GitHub credentials from `access-tokens` (not GITHUB_TOKEN), so pull
+# the token from gh to avoid anonymous GitHub API rate limits on flake ops.
+gh_token := `gh auth token 2>/dev/null || true`
+
 lock *pin:
-  @nix flake update {{pin}}
+  @env NIX_CONFIG="access-tokens = github.com={{gh_token}}" nix flake update {{pin}}
 
 look:
-  @nix flake metadata
+  @env NIX_CONFIG="access-tokens = github.com={{gh_token}}" nix flake metadata
 
 fmt: snapshot
   @treefmt
@@ -14,15 +18,15 @@ fmt: snapshot
 # `just rebuild` -> hosts/sol; `just rebuild mercury-lab` -> that host.
 # nh picks up rom for the build log automatically when stdout is a tty.
 rebuild host="sol": snapshot
-  @nh os switch .#{{host}}
+  @env NIX_CONFIG="access-tokens = github.com={{gh_token}}" nh os switch .#{{host}}
 
 # Build + make it the boot default, without activating now.
 boot host="sol": snapshot
-  @nh os boot .#{{host}}
+  @env NIX_CONFIG="access-tokens = github.com={{gh_token}}" nh os boot .#{{host}}
 
 # Deploy to a remote host that is already running NixOS.
 rebuild-remote host="mercury-lab" target="root@10.10.10.2": snapshot
-  @nh os switch .#{{host}} --target-host {{target}}
+  @env NIX_CONFIG="access-tokens = github.com={{gh_token}}" nh os switch .#{{host}} --target-host {{target}}
 
 # ---- dotfiles (GNU stow) ----
 # Home packages mirror $HOME directly, so one target covers them all.
