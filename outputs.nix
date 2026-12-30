@@ -69,6 +69,7 @@ in
       rime-wanxiang = pkgs.rime-wanxiang;
     };
     typora-beta = pkgs.callPackage ./packages/typora-beta/package.nix { };
+    easypulse-presets = pkgs.callPackage ./packages/easypulse-presets/package.nix { };
   };
 
   templates = {

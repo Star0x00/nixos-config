@@ -11,7 +11,7 @@
     ../../secrets/desktop.nix
     # ../features/mihomo.nix
     ../features/desktop.nix
-    ../users/qwerhyy/desktop.nix
+    ../users/qwerhyy/desktop
   ];
 
   networking.networkmanager.enable = true;
