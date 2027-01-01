@@ -24,6 +24,8 @@
     tangled.url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
 
     iosevka-star.url = "github:Star0x00/IosevkaStar";
+
+    nib.url = "github:manic-systems/nib";
   };
 
   outputs = flakeInputs: import ./outputs.nix flakeInputs;

@@ -19,11 +19,25 @@ vim.lsp.enable 'nushell'
 vim.lsp.enable 'tinymist'
 vim.lsp.enable 'jsonls'
 vim.lsp.enable 'ts_ls'
-vim.lsp.enable 'nixd'
+-- vim.lsp.enable 'nixd'
 vim.lsp.enable 'superhtml'
 vim.lsp.enable 'ziggy'
 vim.lsp.enable 'ziggy_schema'
 vim.lsp.enable 'gleam'
+
+vim.lsp.enable 'statix'
+vim.lsp.config('nib', {
+  cmd = { 'nib', 'lsp' },
+  filetypes = { 'nix' },
+  root_markers = { '.nib.toml', '.nib', 'flake.nix', '.git' },
+  -- Optional, see the editor settings in configuration.md.
+  settings = {
+    nib = {
+      configuration = { lint = { ignore = { 'unused-with', 'duplicate-flake-input' } } },
+    },
+  },
+})
+vim.lsp.enable 'nib'
 
 --=============================================================================
 -- LSP UX

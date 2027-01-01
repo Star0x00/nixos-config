@@ -1,0 +1,10 @@
+[lint]
+select = ["style", "shellcheck"]
+ignore = ["unused-with", "duplicate-flake-input"]
+
+[[lint.overrides]]
+paths = ["generated/**"]
+ignore = ["all"]
+
+[eval]
+configurations = ["nixosConfigurations.sol", "nixosConfigurations.mercury-lab"]

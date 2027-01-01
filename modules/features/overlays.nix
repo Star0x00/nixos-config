@@ -8,6 +8,7 @@
   nixpkgs.overlays = [
     (_final: prev: {
       flyline = inputs.flyline.packages.${prev.stdenv.hostPlatform.system}.default;
+      nib = inputs.nib.packages.${prev.stdenv.hostPlatform.system}.default;
       helium = inputs.helium-flake.packages.${prev.stdenv.hostPlatform.system}.default;
       noctalia = inputs.noctalia.packages.${prev.stdenv.hostPlatform.system}.default;
       iosevka-star = inputs.iosevka-star.packages.${prev.stdenv.hostPlatform.system}.iosevka-star-mono;

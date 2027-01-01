@@ -54,6 +54,9 @@
     direnv
     nix-direnv
     nixd
+    nib
+    statix
+    deadnix
 
     nh
 
