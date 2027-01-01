@@ -15,6 +15,7 @@
       vivo-sans = prev.callPackage ../../packages/vivo-sans/package.nix { };
       typora-beta = prev.callPackage ../../packages/typora-beta/package.nix { };
       easypulse = prev.callPackage ../../packages/easypulse-presets/package.nix { };
+      rmx = prev.callPackage ../../packages/rmx/package.nix { };
 
       # qq with Wayland IME flags.
       qq = prev.qq.override {

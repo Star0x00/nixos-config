@@ -70,6 +70,7 @@ in
     };
     typora-beta = pkgs.callPackage ./packages/typora-beta/package.nix { };
     easypulse-presets = pkgs.callPackage ./packages/easypulse-presets/package.nix { };
+    rmx = pkgs.callPackage ./packages/rmx/package.nix { };
   };
 
   templates = {

@@ -3,6 +3,9 @@ $env.config.show_banner = false
 
 $env.LANG = "en_US.UTF-8"
 
+# rmx prefix-key popup: fzf-based session picker.
+$env.RMX_POPUP = "rmx-select"
+
 # Shell-relevant env only.
 # Compositor-agnostic GUI vars (TERMINFO_DIRS, XCURSOR_*, BROWSER, EDITOR,
 # MOZ_ENABLE_WAYLAND, ...) come from the niri session

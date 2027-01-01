@@ -15,6 +15,8 @@
     zoxide
     fzf
     nmap
+    zmx
+    rmx
 
     # ai
     nodejs-slim.npm
