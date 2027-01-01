@@ -6,11 +6,12 @@ prog=${0##*/}
 
 usage() {
   cat <<EOF
-usage: $prog <session> [options] -- <program> [args...]
-       $prog <session> [options] --nu '<nushell code>'
-       $prog --wait <session> [options]
+usage: $prog <pi-session> [options] -- <program> [args...]
+       $prog <pi-session> [options] --nu '<nushell code>'
+       $prog --wait <pi-session> [options]
 
-Runs <program> inside the zmx session <session> (creating it if needed).
+Session names must start with 'pi-' (Pi-owned sessions live in that namespace).
+Runs <program> inside the zmx session <pi-session> (creating it if needed).
 Arguments are handed to the session as an argv array through a generated
 script, so the session shell never re-quotes them, and combined output goes
 to a log file instead of the session's noisy terminal screen.
@@ -30,10 +31,10 @@ collect options:
   -h, --help           show this text
 
 examples:
-  $prog build -- cargo build --release
-  $prog build --nu 'cd app; cargo test'
-  $prog web -d --nu 'cd repo; bun dev'
-  $prog --wait web
+  $prog pi-build -- cargo build --release
+  $prog pi-build --nu 'cd app; cargo test'
+  $prog pi-web -d --nu 'cd repo; bun dev'
+  $prog --wait pi-web
 EOF
 }
 
@@ -70,10 +71,13 @@ while (($# > 0)); do
 done
 
 [[ -n $name ]] || die "session name is required"
+[[ $name =~ ^pi-[A-Za-z0-9][A-Za-z0-9._-]{0,60}$ ]] || \
+  die "session name must start with 'pi-' and match [A-Za-z0-9._-] (Pi sessions use the pi- prefix; use plain zmx for your own sessions)"
 [[ $tail_lines =~ ^[0-9]+$ ]] || die "--tail needs a number"
 [[ -z $timeout_s || $timeout_s =~ ^[0-9]+$ ]] || die "--timeout needs seconds"
 
 abs_path() { case $1 in /*) echo "$1" ;; *) echo "$PWD/$1" ;; esac; }
+self=$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || abs_path "${BASH_SOURCE[0]}")
 log=$(abs_path "${log:-/tmp/zmx-$name.log}")
 [[ -n $err_log ]] && err_log=$(abs_path "$err_log")
 
@@ -144,6 +148,7 @@ run_flags=()
 ((detach)) && run_flags=(-d)
 with_timeout zmx run "$name" "${run_flags[@]}" bash "$runner" >"$outfile" 2>&1
 rc=$?
+zmx set "$name" owner=pi >/dev/null 2>&1 || true
 
 if ((detach)); then
   if ((rc != 0)); then
@@ -153,14 +158,14 @@ if ((detach)); then
     exit "$rc"
   fi
   echo "started session=$name log=$log"
-  echo "collect: $prog --wait $name --log $log"
+  echo "collect: $self --wait $name --log $log"
   exit 0
 fi
 
 if ((rc == 124)); then
   rm -f "$runner"
   echo "still running session=$name log=$log"
-  echo "collect: $prog --wait $name --log $log"
+  echo "collect: $self --wait $name --log $log"
   exit 124
 fi
 
