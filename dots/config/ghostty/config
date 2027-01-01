@@ -47,7 +47,7 @@ cursor-style-blink = true
 # The gtk-titlebar* / gtk-tabs-location / gtk-wide-tabs options do nothing
 # when window-decoration is none, so they are gone.
 window-decoration = server
-window-show-tab-bar = never
+window-show-tab-bar = auto
 gtk-custom-css = ~/.config/ghostty/gtk.css
 
 # Behavior

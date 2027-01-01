@@ -55,7 +55,7 @@ layout {
     }
 
     tab-indicator {
-        off
+        on
         width 5
         gap 7
         length total-proportion=0.5
