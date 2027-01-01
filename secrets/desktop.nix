@@ -36,6 +36,11 @@ in
         mode = "0400";
       };
 
+      llm_minimax_cn_api_key = {
+        owner = username;
+        mode = "0400";
+      };
+
       # SSH private keys; pass entries ssh/id_* are backups.
       ssh_ed25519_key = {
         owner = username;
@@ -64,6 +69,7 @@ in
         mode = "0400";
         file = renderTemplate "llm.env" {
           "@LLM_DEEPSEEK_API_KEY@" = config.sops.placeholder.llm_deepseek_api_key;
+          "@LLM_MINIMAX_CN_API_KEY@" = config.sops.placeholder.llm_minimax_cn_api_key;
         };
       };
     };

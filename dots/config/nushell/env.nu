@@ -56,3 +56,8 @@ if (which pass | is-not-empty) {
     if ($value | is-not-empty) { load-env {($k.var): $value} }
   }
 }
+
+# LLM keys from sops (see secrets/desktop.nix); shared with study-review-quiz.
+if ("/run/secrets/llm_minimax_cn_api_key" | path exists) {
+  load-env { MINIMAX_CN_API_KEY: (open --raw /run/secrets/llm_minimax_cn_api_key | str trim) }
+}
