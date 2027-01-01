@@ -15,7 +15,7 @@ stdenv.mkDerivation {
   pname = "hello";
   version = "0.1.0";
 
-  src = lib.cleanSource ./.;
+  src = lib.sources.cleanSource ./.;
 
   nativeBuildInputs = [ zig.hook ];
 

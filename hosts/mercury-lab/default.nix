@@ -18,10 +18,13 @@ in
     ../../modules/profiles/lab-server.nix
   ];
 
-  networking.hostName = "mercury-lab";
+  networking = {
+    hostName = "mercury-lab";
+    useDHCP = false;
+    useNetworkd = true;
+    nameservers = [ "223.5.5.5" ];
+  };
 
-  networking.useDHCP = false;
-  networking.useNetworkd = true;
   systemd.network.enable = true;
   systemd.network.networks."10-eno1" = {
     matchConfig.Name = "eno1";
@@ -30,8 +33,6 @@ in
     dns = [ "223.5.5.5" ];
     networkConfig.IPv6AcceptRA = false;
   };
-  networking.nameservers = [ "223.5.5.5" ];
-
   time.timeZone = "Asia/Shanghai";
 
   i18n.defaultLocale = "en_US.UTF-8";

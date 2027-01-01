@@ -8,8 +8,8 @@ let
   daeFragments =
     builtins.readDir daeConfigDir
     |> builtins.attrNames
-    |> builtins.filter (lib.hasSuffix ".dae")
-    |> lib.sort builtins.lessThan;
+    |> builtins.filter (lib.strings.hasSuffix ".dae")
+    |> lib.lists.sort builtins.lessThan;
 in
 {
   imports = [
@@ -17,12 +17,22 @@ in
     ../../modules/profiles/workstation.nix
   ];
 
-  networking.hostName = "sol";
+  networking = {
+    hostName = "sol";
+    networkmanager.unmanaged = [ "enp16s0u1u1" ];
+    nat = {
+      enable = true;
+      externalInterface = "enp10s0";
+      internalInterfaces = [ "enp16s0u1u1" ];
+    };
+    nftables.enable = true;
+    firewall.filterForward = true;
+    firewall.interfaces."enp16s0u1u1".allowedUDPPorts = [ 67 ];
+  };
 
   # NetworkManager keeps the upstream link; networkd owns the USB NIC and hands
   # addresses to the host behind it. NAT shares the upstream connection.
   systemd.network.enable = true;
-  networking.networkmanager.unmanaged = [ "enp16s0u1u1" ];
   systemd.network.networks."20-lan" = {
     matchConfig.Name = "enp16s0u1u1";
     address = [ "10.10.10.1/24" ];
@@ -38,15 +48,6 @@ in
       DNS = "223.5.5.5";
     };
   };
-  networking.nat = {
-    enable = true;
-    externalInterface = "enp10s0";
-    internalInterfaces = [ "enp16s0u1u1" ];
-  };
-  networking.nftables.enable = true;
-  networking.firewall.filterForward = true;
-  networking.firewall.interfaces."enp16s0u1u1".allowedUDPPorts = [ 67 ];
-
   time.timeZone = "Asia/Shanghai";
 
   i18n.extraLocaleSettings = {
@@ -66,7 +67,7 @@ in
     config =
       daeFragments
       |> map (name: builtins.readFile (daeConfigDir + "/${name}") + "\n")
-      |> lib.concatStrings;
+      |> lib.strings.concatStrings;
   };
 
   system.stateVersion = "26.05";

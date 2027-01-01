@@ -1,4 +1,4 @@
-{ ... }:
+_:
 
 {
   # Binary caches: the mirrors are only for speed, noctalia's avoids building it.
